@@ -174,7 +174,7 @@
                     }
                     .card .back {
                          transform: rotateY(180deg);
-                         background-image: url("twice\ strategy\ nemo\ step\ 2\ ver\ photocard\ back\ scan.jpg");
+                         background-image: url("twice strategy nemo step 2 ver photocard back scan.jpg");
                     }
 
                     #cardInfo {
@@ -413,6 +413,12 @@
                });
 
                document.addEventListener("click", () => closeInfo());
+
+               const playBtn = document.getElementById("startBtn");
+               playBtn.addEventListener("click", function() {
+                window.location.href = "catch.html";
+               });
+
 
           </script>
      </body>
