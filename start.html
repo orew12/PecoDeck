@@ -238,6 +238,7 @@
           <div id = "cardStrip"></div>
           <button id = "startBtn"> PLAY </button>
           <script>
+               let canClick = false;
                function getFood() {
                     return parseInt(localStorage.getItem("food") || "0", 10);  
                }
@@ -266,14 +267,21 @@
                          
                }, 45);
                 }
+                   function playLines(lines) {
+                   if (lines.length === 0) {
+                  localStorage.setItem("introFinished", "1");
+                  return;
+                 }
+                 const current = lines[0];
+                typeText(current, () => {
+               if (current.toLowerCase().includes("click anywhere")) {
+               canClick = true;
+                     }
+                  playLines(lines.slice(1));
+                 });
+                }
 
-               function playLines(lines) {
-                    if (lines.length === 0) { 
-                    if (!tourDone);
-                    return;
-                    }
-                    typeText(lines[0], () => playLines(lines.slice(1)));
-               }
+
           if (!localStorage.getItem("startIntroDone")) {
                setTimeout(() => {
                     document.getElementById("cardSlot").classList.add("show");
@@ -291,10 +299,11 @@
                     if (e.target.closest("button")) return;
                     if (!localStorage.getItem("startIntroDone")) return;
                     if (localStorage.getItem("BinderIntroDone") && !localStorage.getItem("FoodIntroDone")) return;
+                    if (!canClick) return;
+                    canClick = false;
                     advance();
                });
-
-          
+               if (localStorage.getItem("introFinished")) canClick = true; 
                function advance() {
                     if (moved) return;
                     moved = true;
@@ -418,6 +427,10 @@
                playBtn.addEventListener("click", function() {
                 window.location.href = "catch.html";
                });
+               document.getElementById("settingsBtn").addEventListener("click", () => {
+               window.location.href = "settings.html";
+               });
+
 
 
           </script>
